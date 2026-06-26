@@ -1,0 +1,21 @@
+{
+  "name": "JocaBox",
+  "short_name": "JocaBox",
+  "description": "App de vídeos para o Joca",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#1e293b",
+  "theme_color": "#1e293b",
+  "icons": [
+    {
+      "src": "/assets/jocabox-favicon.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/jocabox-favicon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

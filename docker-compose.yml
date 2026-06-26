@@ -1,0 +1,27 @@
+version: '3.8'
+
+services:
+  api:
+    build:
+      context: ./JocaBox.Api
+      dockerfile: Dockerfile
+    container_name: jocabox-api
+    restart: always
+    volumes:
+      # Mapeia o banco de dados e a pasta de vídeos reais do seu PC para dentro do container
+      - ./JocaBox.Api/jocabox.db:/app/jocabox.db
+      - ./JocaBox.Api/bin/Debug/net6.0/DownloadedVideos:/app/DownloadedVideos
+    # Opcional: Se precisar ver a porta da API isolada pra testes manuais:
+    # ports:
+    #   - "8080:8080"
+
+  web:
+    build:
+      context: ./JocaBox.Web
+      dockerfile: Dockerfile
+    container_name: jocabox-web
+    restart: always
+    ports:
+      - "8081:80" # A interface web e o reverse proxy ficarão disponíveis na porta 8081 do seu PC
+    depends_on:
+      - api

@@ -1,0 +1,789 @@
+/* GALERIA GERAL */
+.kids-gallery-container {
+  position: relative;
+  min-height: 100vh;
+  background-color: var(--bg-main);
+  background-image: radial-gradient(rgba(255,255,255,0.03) 2px, transparent 2px), radial-gradient(rgba(255,255,255,0.02) 2px, transparent 2px);
+  background-size: 60px 60px;
+  background-position: 0 0, 30px 30px;
+  display: flex;
+  flex-direction: column;
+}
+
+.kids-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 40px;
+  background: rgba(30, 32, 35, 0.95);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 4px 30px rgba(0,0,0,0.5);
+}
+
+/* PULL TO REFRESH - HARDWARE ACCELERATED PILL */
+.pull-to-refresh-indicator-absolute {
+  position: absolute;
+  top: -50px;
+  left: 0;
+  width: 100%;
+  height: 50px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--primary);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+.pull-to-refresh-indicator-absolute.active {
+  transition: none; /* Acompanha o dedo em tempo real sem atraso */
+}
+.pull-to-refresh-indicator-absolute svg {
+  will-change: transform;
+}
+
+/* LOGO */
+.kids-logo-area {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.kids-logo-img {
+  height: 55px;
+  width: auto;
+  object-fit: contain;
+}
+
+/* TABS */
+.kids-tabs-area {
+  display: flex;
+  gap: 10px;
+  background: rgba(255,255,255,0.05);
+  padding: 5px;
+  border-radius: 40px;
+}
+
+.kids-tab-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-light);
+  font-size: 1.2rem;
+  font-weight: bold;
+  padding: 10px 30px;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.kids-tab-btn:hover {
+  color: white;
+}
+
+.kids-tab-btn.active {
+  background: var(--primary);
+  color: white;
+  box-shadow: 0 4px 15px rgba(107, 142, 118, 0.3); /* var(--primary) RGB */
+}
+
+/* DIREITA (Busca + Perfil) */
+.kids-right-area {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.kids-search-bar {
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.1);
+  color: white;
+  padding: 12px 20px;
+  border-radius: 30px;
+  font-size: 1.1rem;
+  width: 250px;
+  transition: all 0.3s;
+  outline: none;
+}
+
+.kids-search-bar:focus {
+  width: 300px;
+  border-color: var(--primary);
+  background: rgba(255,255,255,0.15);
+}
+
+.kids-profile-badge {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  background: rgba(255,255,255,0.05);
+  padding: 6px 6px 6px 20px;
+  border-radius: 40px;
+  border: 1px solid rgba(255,255,255,0.1);
+  transition: all 0.2s;
+}
+
+.kids-profile-badge:hover {
+  background: rgba(255,255,255,0.1);
+  border-color: var(--primary);
+}
+
+.kids-profile-name {
+  color: white;
+  font-weight: bold;
+  font-size: 1.1rem;
+}
+
+.kids-profile-img {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid transparent;
+}
+
+.kids-profile-badge:hover .kids-profile-img {
+  border-color: var(--primary);
+}
+
+/* CHANNELS ROW */
+.kids-channels-view {
+  display: flex;
+  flex-direction: column;
+  gap: 50px;
+}
+
+.kids-channel-title {
+  color: white;
+  font-size: 2rem;
+  margin-bottom: 20px;
+  padding-left: 10px;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+  border-left: 5px solid var(--primary);
+}
+
+.kids-channel-scroll-container {
+  width: 100%;
+  overflow-x: auto;
+  padding: 0 40px 20px 40px;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 40px, black calc(100% - 40px), transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, black 40px, black calc(100% - 40px), transparent 100%);
+  -webkit-overflow-scrolling: touch; /* Momentum scroll suave no iOS */
+}
+
+.kids-channel-scroll-container::-webkit-scrollbar {
+  display: none;
+}
+
+.kids-channel-items {
+  display: flex;
+  gap: 30px;
+}
+
+.kids-channel-items .kids-video-card {
+  width: 320px;
+  flex-shrink: 0;
+}
+
+.kids-no-results {
+  text-align: center;
+  color: var(--text-light);
+  padding: 100px;
+}
+
+.kids-grid-wrapper {
+  flex: 1;
+  padding: 40px;
+  max-width: 1600px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.kids-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 30px;
+}
+
+.kids-video-card {
+  background: var(--surface);
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  border: 3px solid rgba(255, 255, 255, 0.08); /* Borda cinza bem sutil e elegante */
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  transition: all 0.3s ease;
+}
+
+/* BADGE DOS ROSTINHOS NO THUMBNAIL (CRÉDITOS POR VÍDEO) */
+.video-face-credits {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  background: rgba(0,0,0,0.8);
+  padding: 4px 8px;
+  border-radius: 6px;
+  z-index: 10;
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.kids-credit-avatar-img {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  object-fit: cover;
+  transition: all 0.3s ease;
+}
+
+.kids-credit-avatar-img.active {
+  filter: none;
+  border: 1px solid #4ade80; /* Bordinha verde */
+  box-shadow: 0 0 4px rgba(74, 222, 128, 0.6);
+}
+
+.kids-credit-avatar-img.empty {
+  filter: grayscale(1) opacity(0.4);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.kids-video-card:hover {
+  border-color: var(--accent);
+  box-shadow: 0 8px 25px rgba(184, 90, 68, 0.4); /* Glow na cor do accent */
+}
+
+.kids-thumb-wrapper {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: #f0f0f0;
+  overflow: hidden; /* Esconde o excesso da imagem */
+}
+
+.kids-thumb-wrapper > img {
+  width: 100%;
+  height: calc(100% + 6px); /* Estica a imagem 6px pra baixo pra engolir a barra vermelha do YouTube */
+  object-fit: cover;
+  object-position: center top; /* Mantém o topo alinhado e joga a sobra pro fundo */
+  filter: saturate(0.50) sepia(0.20) brightness(0.92); /* Filtro Anti-Hiperestímulo mais forte */
+  transition: transform 0.4s ease;
+}
+
+.kids-video-card:hover .kids-thumb-wrapper > img {
+  transform: scale(1.1);
+}
+
+.kids-video-title {
+  padding: 16px;
+  margin: 0;
+  font-size: 1.1rem;
+  line-height: 1.4;
+  color: var(--text-main);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: block;
+}
+
+/* FULLSCREEN PLAYER E OVERLAY */
+
+.kids-fullscreen-player {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: #000;
+  z-index: 9999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.kids-fullscreen-player.hide-cursor {
+  cursor: none;
+}
+
+.main-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  outline: none;
+  filter: saturate(0.50) sepia(0.20) brightness(0.92); /* Filtro Anti-Hiperestímulo mais forte */
+}
+
+.close-player-btn {
+  position: absolute;
+  top: 30px;
+  left: 30px;
+  background: rgba(0,0,0,0.5);
+  color: white;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  font-size: 2rem;
+  border: 2px solid rgba(255,255,255,0.2);
+  cursor: pointer;
+  z-index: 100;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.close-player-btn:hover {
+  background: var(--accent);
+  transform: scale(1.1);
+}
+
+/* CUSTOM CONTROLS */
+
+.small-play-pause-btn {
+  background: transparent;
+  border: none;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  padding: 5px;
+  transition: transform 0.2s, color 0.2s;
+}
+
+.small-play-pause-btn:hover {
+  transform: scale(1.15);
+  color: var(--primary);
+}
+
+.autoplay-badge {
+  position: absolute;
+  top: calc(50% + 90px); /* Posicionado logo abaixo do Play Gigante */
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--accent);
+  color: white;
+  padding: 10px 24px;
+  border-radius: 30px;
+  font-size: 1.2rem;
+  font-weight: bold;
+  z-index: 500;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+  pointer-events: none; /* Pra não bloquear cliques se a criança errar o dedo */
+}
+
+.custom-video-controls {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 60px 40px 50px 40px; /* Topo maior pro gradient, bottom maior pra subir a barra */
+  background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+  z-index: 400;
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), background 0.4s;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+/* Quando pausado, a barra de progresso sobe para dar espaço às sugestões (que ocupam 45%) e perde a sombra pra não duplicar */
+.custom-video-controls.paused {
+  transform: translateY(calc(-45vh - 20px));
+  background: transparent;
+}
+
+/* Quando escondido por inatividade, desliza pra baixo e some */
+.custom-video-controls.hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(100%);
+}
+
+.time-display {
+  color: white;
+  font-size: 1.1rem;
+  font-weight: 600;
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.9);
+  font-variant-numeric: tabular-nums; /* Evita que o texto trema (largura fixa pros números) */
+}
+
+.kid-progress-slider {
+  flex: 1;
+  -webkit-appearance: none;
+  width: 100%;
+  height: 16px;
+  border-radius: 8px;
+  outline: none;
+  cursor: pointer;
+  /* background é definido dinamicamente via JSX para mostrar o progresso */
+}
+
+.kid-progress-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--primary);
+  cursor: pointer;
+  border: 4px solid white;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+  transition: transform 0.2s;
+}
+
+.kid-progress-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+  background: var(--accent);
+}
+
+.kid-progress-slider::-moz-range-thumb {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--primary);
+  cursor: pointer;
+  border: 4px solid white;
+}
+
+.suggestions-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.7) 40%, rgba(0,0,0,0.4) 100%);
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 40px;
+  transform: translateY(100%);
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  pointer-events: none;
+}
+
+.suggestions-overlay.show {
+  transform: translateY(0);
+  pointer-events: all;
+}
+
+.suggestions-title {
+  color: white;
+  margin-bottom: 20px;
+  font-size: 2rem;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.8);
+  padding-left: 20px;
+}
+
+.suggestions-scroll {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  padding: 20px 40px 40px 40px; /* Espaço lateral e bottom */
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 40px, black calc(100% - 40px), transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, black 40px, black calc(100% - 40px), transparent 100%);
+  -webkit-overflow-scrolling: touch; /* Momentum scroll suave no iOS */
+}
+
+.suggestions-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.kids-duration {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  background: rgba(0,0,0,0.8);
+  color: white;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: bold;
+}
+
+.suggestions-scroll .kids-video-card {
+  width: 280px;
+  flex-shrink: 0;
+}
+
+.suggestions-scroll .kids-video-title {
+  font-size: 0.95rem;
+  padding: 12px;
+}
+
+.play-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(0,0,0,0.6);
+  color: white;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.5rem;
+  padding-left: 4px;
+  opacity: 0;
+  transition: opacity 0.2s;
+  pointer-events: none;
+}
+
+.kids-video-card:hover .play-icon {
+  opacity: 1;
+}
+
+/* Telas Vazia / Carregando */
+.kids-loading-overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  z-index: 9999;
+}
+
+.kids-empty {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  width: 100vw;
+  background-color: var(--bg-main);
+  background-image: radial-gradient(rgba(255,255,255,0.03) 2px, transparent 2px), radial-gradient(rgba(255,255,255,0.02) 2px, transparent 2px);
+  background-size: 60px 60px;
+  background-position: 0 0, 30px 30px;
+  color: var(--text-main);
+  text-align: center;
+  padding: 20px;
+}
+
+.kids-loading-content {
+  background: rgba(30, 32, 35, 0.7);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 30px;
+  padding: 40px 60px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.spin-animation {
+  animation: spin 1.2s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.kids-empty h1 {
+  font-size: 4rem;
+  margin-bottom: 20px;
+  color: var(--primary);
+}
+
+.kids-empty p {
+  font-size: 1.5rem;
+  color: var(--text-light);
+  margin-bottom: 10px;
+}
+
+.kids-back-btn {
+  margin-top: 40px;
+  padding: 16px 40px;
+  font-size: 1.5rem;
+  border-radius: 40px;
+  background: var(--primary);
+  color: white;
+  font-weight: bold;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.2s;
+  box-shadow: 0 10px 20px rgba(107, 142, 118, 0.3);
+}
+
+.kids-back-btn:hover {
+  transform: translateY(-4px) scale(1.05);
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* =========================================
+   RESPONSIVIDADE MOBILE (MOBILE FIRST TWEAKS)
+   ========================================= */
+@media (max-width: 950px) {
+  /* CONTAINER GERAL E TOPO */
+  .kids-topbar {
+    flex-direction: row;
+    padding: 10px 15px;
+    gap: 15px;
+    align-items: center;
+  }
+  .kids-logo-img {
+    height: 32px; /* Reduz a logo pra não empurrar os ícones pra direita */
+  }
+  .kids-right-area {
+    width: auto;
+    justify-content: flex-end;
+  }
+  .kids-search-bar {
+    width: 150px;
+    padding: 8px 15px;
+  }
+  .kids-search-bar:focus {
+    width: 200px;
+  }
+  .kids-profile-badge {
+    padding: 4px 4px 4px 15px;
+  }
+  
+  /* GRID DE VÍDEOS */
+  .kids-grid-wrapper {
+    padding: 15px;
+  }
+  .kids-grid {
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 15px;
+  }
+  .kids-video-title {
+    font-size: 0.9rem;
+    padding: 10px;
+  }
+  .kids-duration {
+    font-size: 0.75rem;
+    padding: 3px 6px;
+  }
+  
+  /* CHANNELS */
+  .kids-channel-title {
+    font-size: 1.5rem;
+    padding-left: 10px;
+    margin-bottom: 10px;
+  }
+  .kids-channel-scroll-container {
+    padding: 0 15px 15px 15px;
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, black 15px, black calc(100% - 15px), transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0%, black 15px, black calc(100% - 15px), transparent 100%);
+  }
+  .kids-channel-items {
+    gap: 15px;
+  }
+  .kids-channel-items .kids-video-card {
+    width: 220px;
+  }
+
+  /* FULLSCREEN PLAYER */
+  .close-player-btn {
+    top: 15px;
+    left: 15px;
+    width: 45px;
+    height: 45px;
+    font-size: 1.5rem;
+  }
+  .custom-video-controls {
+    padding: 30px 15px 35px 15px; /* Subiu o padding-bottom de 15px para 35px */
+  }
+  .time-display {
+    font-size: 0.9rem;
+  }
+  
+  /* OVERLAY SUGESTÕES NO PAUSE */
+  .custom-video-controls.paused {
+    transform: translateY(calc(-40vh - 10px));
+  }
+  .suggestions-overlay {
+    padding: 15px;
+  }
+  .suggestions-title {
+    font-size: 1.5rem;
+    padding-left: 0;
+    text-align: center;
+    margin-bottom: 10px;
+  }
+  .suggestions-scroll {
+    padding: 5px 15px 10px 15px;
+    gap: 15px;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .suggestions-scroll .kids-video-card {
+    width: 180px;
+  }
+}
+
+/* LANDSCAPE MUITO BAIXO (COMO IPHONE DEITADO - 390px de altura) */
+@media (max-height: 450px) {
+  .kids-topbar {
+    padding: 5px 15px;
+  }
+  .kids-logo-img {
+    height: 40px;
+  }
+  .kids-search-bar {
+    width: 120px;
+  }
+  .kids-search-bar:focus {
+    width: 150px;
+  }
+  /* Ajusta sobreposição de sugestões no player de vídeo */
+  .custom-video-controls.paused {
+    transform: translateY(calc(-55vh - 5px));
+  }
+  .suggestions-title {
+    font-size: 1.2rem;
+    margin-bottom: 5px;
+  }
+  .suggestions-scroll .kids-video-card {
+    width: 160px;
+  }
+  .kids-thumb-wrapper {
+    aspect-ratio: 16/9;
+  }
+  .autoplay-badge {
+    top: calc(50% + 40px);
+  }
+}
+
+/* =========================================
+   FALLBACKS PARA SAFARI ANTIGO (iOS < 14.5)
+   Flexbox "gap" não é suportado, então usamos margem!
+   ========================================= */
+.kids-logo-area > * + * { margin-left: 10px; }
+.kids-tabs-area > * + * { margin-left: 10px; }
+.kids-right-area > * + * { margin-left: 30px; }
+.kids-profile-badge > * + * { margin-left: 12px; }
+.kids-channels-view > * + * { margin-top: 50px; }
+.kids-channel-items > * + * { margin-left: 30px; }
+.video-face-credits > * + * { margin-left: 4px; }
+.custom-video-controls > * + * { margin-left: 20px; }
+.suggestions-scroll > * + * { margin-left: 20px; }
+
+@media (max-width: 950px) {
+  .kids-topbar > * + * { margin-left: 15px; }
+  .kids-channel-items > * + * { margin-left: 15px !important; }
+  .suggestions-scroll > * + * { margin-left: 15px !important; }
+}

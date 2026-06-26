@@ -1,0 +1,63 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap');
+
+:root {
+  /* Dark Theme - Baixo Estímulo (Autismo) */
+  --bg-main: #1A1C1E; /* Cinza escuro quente, evita o preto puro que dá muito contraste */
+  --bg-card: #25282B; /* Fundo dos cards suavemente mais claro */
+  --text-main: #DEDEDE; /* Off-white para a fonte, sem brilho excessivo */
+  --text-light: #909090; /* Cinza médio, sem agressividade */
+  --primary: #6B8E76; /* Verde sálvia profundo: natural e relaxante */
+  --secondary: #6B8B9A; /* Azul petróleo dessaturado */
+  --accent: #C4795A; /* Terracota escurecido: chama atenção de forma aconchegante */
+  
+  /* Radii for Kid-Friendly Softness */
+  --radius-sm: 12px;
+  --radius-md: 24px;
+  --radius-lg: 32px;
+  --radius-round: 50%;
+
+  /* Subtle Shadows for depth without harsh contrast */
+  --shadow-soft: 0 8px 24px rgba(0, 0, 0, 0.25);
+  --shadow-hover: 0 12px 32px rgba(0,0,0,0.08);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent; /* Remove blue flash on mobile */
+}
+
+body {
+  font-family: 'Nunito', sans-serif; /* Very rounded, friendly font */
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  user-select: none; /* Prevent accidental text selection by kids */
+}
+
+/* Animations */
+@keyframes popIn {
+  0% { transform: scale(0.9); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.animate-pop-in {
+  animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+/* Base button resets */
+button {
+  border: none;
+  background: none;
+  font-family: inherit;
+  cursor: pointer;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+button:active {
+  transform: scale(0.95);
+}
